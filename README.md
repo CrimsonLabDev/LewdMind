@@ -162,4 +162,4 @@ Not in v1: free edges that are not a parent link, long notes on a node, per-node
 
 MIT — see [LICENSE](LICENSE).
 
-Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI).
+Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (SpaceXSI).
