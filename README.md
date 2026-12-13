@@ -4,6 +4,10 @@
 
 ![Map. A line joins each node to the one under it.](docs/screenshots/01-map.png)
 
+On Windows 11, in the browser:
+
+![LewdMind on Windows](docs/screenshots/02-windows-library.png)
+
 A local mind map with Legion colors. One Python process, no packages, loopback only.
 
 Desktop first. The page, buttons, and this file are English. Node text may be any language.
