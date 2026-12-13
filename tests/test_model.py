@@ -183,7 +183,10 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(root["files"][0]["bytes"], 5)
             blob = folder / "files" / root["files"][0]["stored"]
             self.assertEqual(blob.read_bytes(), b"hello")
-            self.assertEqual(blob.stat().st_mode & 0o777, 0o600)
+            # chmod 0600 sticks on Unix. Windows only honors the read-only bit,
+            # so the same file reports 0666 there.
+            if os.name != "nt":
+                self.assertEqual(blob.stat().st_mode & 0o777, 0o600)
             cleared = detach_file("demo", "root", root["files"][0]["id"], folder)
             root = next(node for node in cleared["nodes"] if node["id"] == "root")
             self.assertEqual(root["files"], [])
