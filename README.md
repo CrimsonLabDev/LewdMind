@@ -23,14 +23,23 @@ Override the map folder with `LEWDMIND_MAPS` or `--maps`. New map files are mode
 
 ## Start
 
+Linux and macOS:
+
 ```bash
 cd ~/projects/lewdmind
-./start.sh
+python3 -m lewdmind serve --port 7423
 ```
 
-Open [http://127.0.0.1:7423/](http://127.0.0.1:7423/). That page is the library. A map opens at `/m/{id}`. `?map=legion` still jumps straight to that map.
+`./start.sh` does the same thing. Windows:
 
-Nasty Command Pit has a **LewdMind** row in the Vesper list. Run starts `./start.sh` and opens that page. With no arguments the script only runs `python3 -m lewdmind serve --port 7423`. It does not look for an existing process and it does not stop one. If port 7423 is already taken, the new start fails and the process that already has the port keeps it. Stop that process, then run `./start.sh` again. The page is read from disk, so a refresh is enough for HTML and script changes. A Python change loads only when a new process starts.
+```bat
+cd \path\to\lewdmind
+start.cmd
+```
+
+`start.cmd` runs `py -3 -m lewdmind serve --port 7423`, or `python -m lewdmind` when `py` is absent. The page is [http://127.0.0.1:7423/](http://127.0.0.1:7423/). That page is the library. A map opens at `/m/{id}`. `?map=legion` still jumps straight to that map.
+
+The process does not look for an existing server and it does not stop one. If port 7423 is already taken, the new start fails and the process that already has the port keeps it. Stop that process, then start again. The page is read from disk, so a refresh is enough for HTML and script changes. A Python change loads only when a new process starts.
 
 The first start writes `legion.json` when the folder has no maps, plus a short `README.md` beside the files.
 
@@ -143,7 +152,7 @@ Same documents as the UI. From `~/projects/lewdmind`:
 
 `add-node` prints the new node id. `attach` prints the new file id. `list` prints `id`, title, and `updated`, separated by tabs. `folders` prints `id`, name, and parent, separated by tabs. An empty parent is a top shelf. `folder-delete` removes that folder and every folder inside it. Map files stay and become unfiled.
 
-`python3 -m lewdmind` is the same entry as `./start.sh`.
+`python3 -m lewdmind` on Linux and macOS, and `py -3 -m lewdmind` on Windows, are the same entry as `./start.sh` and `start.cmd`.
 
 ## Checks
 
