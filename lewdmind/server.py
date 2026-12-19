@@ -9,6 +9,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
+from lewdmind import __version__
+from lewdmind.update_notice import update_status
 from lewdmind.model import (
     MAX_BYTES,
     MAX_FILE_BYTES,
@@ -90,7 +92,7 @@ def emit(line: str) -> None:
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "LewdMind/1.0"
+    server_version = "LewdMind/1.0.1"
 
     def log_message(self, fmt: str, *args) -> None:
         emit(f"[lewdmind] {self.address_string()} {fmt % args}")
@@ -114,6 +116,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path.startswith("/static/"):
             self._static(path[len("/static/") :])
+            return
+        if path == "/api/update":
+            self._json(200, update_status(__version__, "CrimsonLabDev/LewdMind"))
             return
         if path == "/api/library":
             self._json(200, library_view())

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LewdMind</title>
   <link rel="icon" href="/static/favicon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css?v=16">
+  <link rel="stylesheet" href="/static/style.css?v=17">
 </head>
 <body>
   <header>
@@ -121,6 +121,11 @@
       </menu>
     </form>
   </dialog>
+  <div id="update-banner" class="update-banner" hidden>
+    <p>A new version (<span data-update-version></span>) is now available. <a data-update-link href="" target="_blank" rel="noopener noreferrer">Update</a> for the latest features and improvements.</p>
+    <button type="button" data-update-close aria-label="Dismiss">×</button>
+  </div>
   <script src="/static/app.js?v=16"></script>
+  <script src="/static/update-banner.js?v=17"></script>
 </body>
 </html>
